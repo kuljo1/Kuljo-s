@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kuljo's Menswear — Premium men's wardrobe essentials. Suits, shirts, shoes, accessories & more. Join our community for exclusive updates.">
+    <title>Kuljo's Menswear | Premium Wardrobe Essentials</title>
+
+    <!-- Font Preload for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --surface: #151515;
+            --surface-light: #1c1c1c;
+            --gold: #b8924e;
+            --gold-soft: #d4b574;
+            --gold-pale: #f0e0c0;
+            --text: #eaeaea;
+            --text-secondary: #a8a8a8;
+            --text-muted: #777;
+            --border: #2a2a2a;
+            --border-light: #333;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1da851;
+            --instagram: #E4405F;
+            --facebook: #1877F2;
+            --tiktok: #000000;
+            --x-twitter: #0f1419;
+            --white: #ffffff;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-full: 50px;
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-elevated: 0 12px 48px rgba(0, 0, 0, 0.55);
+            --shadow-gold: 0 8px 32px rgba(184, 146, 78, 0.18);
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --max-width: 1280px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(184, 146, 78, 0.3);
+            color: var(--white);
+        }
+
+        /* ========== SKIP LINK ========== */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--gold);
+            color: #000;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            z-index: 10000;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+            background: transparent;
+        }
+        .nav.scrolled {
+            background: rgba(11, 11, 11, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+            padding: 10px 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .nav-logo .gold-dot {
+            color: var(--gold);
+        }
+        .nav-logo:hover {
+            opacity: 0.85;
+        }
+        .nav-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition-bounce);
+            white-space: nowrap;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .nav-whatsapp-btn:hover {
+            background: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.3);
+        }
+        .nav-whatsapp-btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+        .nav-whatsapp-btn .btn-text {
+            display: inline;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 24px 80px;
+            background: radial-gradient(ellipse at 50% 20%, #1a1815 0%, #0b0b0b 55%, #060606 100%);
+        }
+        .hero-texture {
+            position: absolute;
+            inset: 0;
+            opacity: 0.025;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.015) 2px, rgba(255, 255, 255, 0.015) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.01) 2px, rgba(255, 255, 255, 0.01) 4px);
+            pointer-events: none;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 146, 78, 0.07) 0%, transparent 70%);
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 720px;
+            width: 100%;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            font-weight: 600;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease-out 0.1s forwards;
+        }
+        .hero-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.5px;
+            color: #fff;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease-out 0.25s forwards;
+        }
+        .hero-heading .gold {
+            color: var(--gold);
+            position: relative;
+        }
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 36px;
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease-out 0.4s forwards;
+            letter-spacing: 0.1px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease-out 0.55s forwards;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 30px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition-bounce);
+            cursor: pointer;
+            border: none;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #0b0b0b;
+        }
+        .btn-primary:hover {
+            background: var(--gold-soft);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-3px);
+        }
+        .btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            z-index: 2;
+            animation: gentleBounce 2.4s ease-in-out infinite;
+        }
+        .hero-scroll-hint .line {
+            width: 1px;
+            height: 28px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            border-radius: 1px;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes gentleBounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ========== TRUST BAR ========== */
+        .trust-bar {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            overflow: hidden;
+            padding: 16px 0;
+        }
+        .trust-track {
+            display: flex;
+            gap: 48px;
+            animation: scrollLeft 30s linear infinite;
+            align-items: center;
+            width: max-content;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .trust-item .bullet {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ========== SECTION COMMONS ========== */
+        .section {
+            padding: 80px 24px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 460px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========== CATEGORY GRID ========== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 14px;
+        }
+        .category-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 3 / 4;
+            background-size: cover;
+            background-position: center;
+            isolation: isolate;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            text-decoration: none;
+            display: block;
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.82) 18%, rgba(0, 0, 0, 0.08) 65%);
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+        .category-card:hover::before {
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 22%, rgba(0, 0, 0, 0.2) 65%);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(184, 146, 78, 0.5);
+            box-shadow: var(--shadow-elevated);
+        }
+        .category-card .card-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            padding: 20px 14px 16px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            color: #fff;
+            transition: var(--transition-smooth);
+        }
+        .category-card:hover .card-label {
+            color: var(--gold-pale);
+        }
+        .category-card .card-sub {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 3px;
+            transition: var(--transition-smooth);
+        }
+        .category-card:hover .card-sub {
+            color: var(--gold-soft);
+        }
+
+        /* Card Backgrounds — reliable Unsplash images */
+        .card-suits {
+            background-image: url('https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-blazers {
+            background-image: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-shirts {
+            background-image: url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-tshirts {
+            background-image: url('https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-jeans {
+            background-image: url('https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-trousers {
+            background-image: url('https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-shoes {
+            background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-sneakers {
+            background-image: url('https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-watches {
+            background-image: url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-belts {
+            background-image: url('https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-ties {
+            background-image: url('https://images.unsplash.com/photo-1589756823695-278bc923f548?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-bags {
+            background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-sunglasses {
+            background-image: url('https://images.unsplash.com/photo-1577803645773-f96470509666?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-caps {
+            background-image: url('https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-underwear {
+            background-image: url('https://images.unsplash.com/photo-1589987310247-86f6293a44b7?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-socks {
+            background-image: url('https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-fragrance {
+            background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+        .card-accessories {
+            background-image: url('https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=400&h=530&fit=crop&auto=format&q=80');
+        }
+
+        /* ========== FEATURED SPOTLIGHT ========== */
+        .spotlight {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border);
+            margin-top: 50px;
+        }
+        .spotlight-img {
+            background-image: url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&h=600&fit=crop&auto=format&q=80');
+            background-size: cover;
+            background-position: center 35%;
+            min-height: 380px;
+        }
+        .spotlight-body {
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .spotlight-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+        .spotlight-body p {
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .spotlight-body .btn-primary {
+            align-self: flex-start;
+        }
+
+        /* ========== SOCIAL CONNECT SECTION ========== */
+        .social-connect {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 50px 32px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .social-connect .section-title {
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            margin-bottom: 6px;
+        }
+        .social-connect .section-desc {
+            margin-bottom: 28px;
+        }
+        .social-icons-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .social-icon-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--surface-light);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-bounce);
+            text-decoration: none;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .social-icon-link svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            transition: var(--transition-smooth);
+        }
+        .social-icon-link:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-elevated);
+        }
+        .social-icon-link.instagram:hover {
+            background: var(--instagram);
+            border-color: var(--instagram);
+            color: #fff;
+        }
+        .social-icon-link.facebook:hover {
+            background: var(--facebook);
+            border-color: var(--facebook);
+            color: #fff;
+        }
+        .social-icon-link.tiktok:hover {
+            background: #fff;
+            border-color: #fff;
+            color: #000;
+        }
+        .social-icon-link.twitter:hover {
+            background: #fff;
+            border-color: #fff;
+            color: #000;
+        }
+
+        /* ========== WHATSAPP CTA SECTION ========== */
+        .whatsapp-cta-block {
+            background: linear-gradient(145deg, #0c2217 0%, #0b1a12 30%, #0b0b0b 65%);
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 56px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        .whatsapp-cta-block::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            background: rgba(37, 211, 102, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .whatsapp-cta-block::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            background: rgba(184, 146, 78, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .whatsapp-icon-circle {
+            width: 64px;
+            height: 64px;
+            background: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+            animation: greenPulse 3s ease-in-out infinite;
+        }
+        .whatsapp-icon-circle svg {
+            width: 34px;
+            height: 34px;
+            fill: #fff;
+        }
+        @keyframes greenPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 22px rgba(37, 211, 102, 0);
+            }
+        }
+        .whatsapp-cta-block h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            color: #fff;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 10px;
+        }
+        .whatsapp-cta-block p {
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 2;
+            max-width: 420px;
+            margin: 0 auto 26px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .whatsapp-join-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--whatsapp);
+            color: #fff;
+            padding: 15px 34px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition-bounce);
+            position: relative;
+            z-index: 2;
+        }
+        .whatsapp-join-link:hover {
+            background: var(--whatsapp-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(37, 211, 102, 0.35);
+        }
+        .whatsapp-join-link svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+        .whatsapp-perks {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .perk {
+            font-size: 0.8rem;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            letter-spacing: 0.3px;
+        }
+        .perk .check-mark {
+            color: var(--whatsapp);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .site-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 44px 24px 28px;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .footer-logo .gold-dot {
+            color: var(--gold);
+        }
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+        .footer-social-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .footer-social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-light);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            color: #aaa;
+            flex-shrink: 0;
+        }
+        .footer-social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        .footer-social-link:hover {
+            color: #fff;
+            border-color: #555;
+            background: #252525;
+        }
+        .footer-links-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .footer-links-row a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.2px;
+        }
+        .footer-links-row a:hover {
+            color: var(--gold-soft);
+        }
+        .footer-bottom {
+            color: #555;
+            font-size: 0.72rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ========== REVEAL ON SCROLL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .spotlight {
+                grid-template-columns: 1fr;
+            }
+            .spotlight-img {
+                min-height: 260px;
+                order: -1;
+            }
+            .spotlight-body {
+                padding: 28px 20px;
+            }
+            .spotlight-body h3 {
+                font-size: 1.5rem;
+            }
+            .nav {
+                padding: 12px 16px;
+            }
+            .nav.scrolled {
+                padding: 8px 16px;
+            }
+            .nav-logo {
+                font-size: 1.35rem;
+            }
+            .nav-whatsapp-btn {
+                padding: 9px 15px;
+                font-size: 0.8rem;
+                gap: 5px;
+            }
+            .nav-whatsapp-btn .btn-text {
+                display: none;
+            }
+            .nav-whatsapp-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+            .section {
+                padding: 50px 16px;
+            }
+            .hero {
+                padding: 100px 16px 60px;
+            }
+            .hero-heading {
+                font-size: 2rem;
+            }
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .category-card {
+                aspect-ratio: 3 / 4;
+                border-radius: var(--radius-sm);
+            }
+            .category-card .card-label {
+                font-size: 0.75rem;
+                padding: 14px 8px 10px;
+            }
+            .category-card .card-sub {
+                font-size: 0.62rem;
+            }
+            .whatsapp-cta-block {
+                padding: 36px 16px;
+                margin-top: 32px;
+            }
+            .social-connect {
+                padding: 32px 16px;
+                margin-top: 32px;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.85rem;
+            }
+            .trust-item {
+                font-size: 0.7rem;
+            }
+            .trust-track {
+                gap: 28px;
+            }
+        }
+        @media (max-width: 480px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 7px;
+            }
+            .category-card {
+                aspect-ratio: 3 / 4.2;
+            }
+            .hero-heading {
+                font-size: 1.7rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+                max-width: 280px;
+            }
+            .spotlight-body {
+                padding: 20px 14px;
+            }
+            .spotlight-body h3 {
+                font-size: 1.3rem;
+            }
+            .whatsapp-cta-block h2 {
+                font-size: 1.4rem;
+            }
+            .social-icons-row {
+                gap: 10px;
+            }
+            .social-icon-link {
+                width: 44px;
+                height: 44px;
+            }
+            .social-icon-link svg {
+                width: 19px;
+                height: 19px;
+            }
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        @media (min-width: 1400px) {
+            .category-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip Navigation Link -->
+    <a href="#categories" class="skip-link">Skip to Categories</a>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" aria-label="Kuljo's Menswear Home">Kuljo<span class="gold-dot">'</span>s Menswear</a>
+            <a href="#whatsapp-section" class="nav-whatsapp-btn" aria-label="Join WhatsApp Group">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                <span class="btn-text">Join WhatsApp</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+        <div class="hero-texture" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Premium Menswear Collection</p>
+            <h1 class="hero-heading" id="hero-heading">Your Complete<br><span class="gold">Wardrobe</span> Awaits</h1>
+            <p class="hero-subtitle">
+                From tailored suits to weekend essentials — every piece a gentleman needs, curated by <strong>Kuljo's Menswear</strong>. Timeless style, modern fit.
+            </p>
+            <div class="hero-buttons">
+                <a href="#categories" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+                    Explore Collection
+                </a>
+                <a href="#whatsapp-section" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                    WhatsApp Group
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span>Discover</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST BAR ==================== -->
+    <div class="trust-bar" aria-hidden="true">
+        <div class="trust-track">
+            <span class="trust-item"><span class="bullet"></span> Tailored Suits</span>
+            <span class="trust-item"><span class="bullet"></span> Blazers</span>
+            <span class="trust-item"><span class="bullet"></span> Dress Shirts</span>
+            <span class="trust-item"><span class="bullet"></span> T-Shirts</span>
+            <span class="trust-item"><span class="bullet"></span> Denim</span>
+            <span class="trust-item"><span class="bullet"></span> Trousers</span>
+            <span class="trust-item"><span class="bullet"></span> Oxford Shoes</span>
+            <span class="trust-item"><span class="bullet"></span> Sneakers</span>
+            <span class="trust-item"><span class="bullet"></span> Luxury Watches</span>
+            <span class="trust-item"><span class="bullet"></span> Leather Belts</span>
+            <span class="trust-item"><span class="bullet"></span> Silk Ties</span>
+            <span class="trust-item"><span class="bullet"></span> Bags</span>
+            <span class="trust-item"><span class="bullet"></span> Sunglasses</span>
+            <span class="trust-item"><span class="bullet"></span> Fragrances</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="trust-item"><span class="bullet"></span> Tailored Suits</span>
+            <span class="trust-item"><span class="bullet"></span> Blazers</span>
+            <span class="trust-item"><span class="bullet"></span> Dress Shirts</span>
+            <span class="trust-item"><span class="bullet"></span> T-Shirts</span>
+            <span class="trust-item"><span class="bullet"></span> Denim</span>
+            <span class="trust-item"><span class="bullet"></span> Trousers</span>
+            <span class="trust-item"><span class="bullet"></span> Oxford Shoes</span>
+            <span class="trust-item"><span class="bullet"></span> Sneakers</span>
+        </div>
+    </div>
+
+    <!-- ==================== CATEGORIES ==================== -->
+    <section class="section" id="categories" aria-labelledby="categories-heading">
+        <div class="section-header reveal">
+            <p class="section-tag">The Full Wardrobe</p>
+            <h2 class="section-title" id="categories-heading">Everything a Man Needs</h2>
+            <p class="section-desc">Head-to-toe essentials — formal, casual, and everything in between. Tap any category to inquire.</p>
+        </div>
+        <div class="category-grid reveal">
+            <a href="#whatsapp-section" class="category-card card-suits" aria-label="Suits — Premium Tailoring">
+                <span class="card-label">Suits<span class="card-sub">Premium Tailoring</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-blazers" aria-label="Jackets & Blazers — Sharp Cuts">
+                <span class="card-label">Jackets & Blazers<span class="card-sub">Sharp Cuts</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-shirts" aria-label="Dress Shirts — Crisp & Clean">
+                <span class="card-label">Dress Shirts<span class="card-sub">Crisp & Clean</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-tshirts" aria-label="T-Shirts — Everyday Fit">
+                <span class="card-label">T-Shirts<span class="card-sub">Everyday Fit</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-jeans" aria-label="Jeans — Denim Collection">
+                <span class="card-label">Jeans<span class="card-sub">Denim Collection</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-trousers" aria-label="Trousers — Tailored Fit">
+                <span class="card-label">Trousers<span class="card-sub">Tailored Fit</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-shoes" aria-label="Formal Shoes — Oxford & Derby">
+                <span class="card-label">Formal Shoes<span class="card-sub">Oxford & Derby</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-sneakers" aria-label="Sneakers — Street Style">
+                <span class="card-label">Sneakers<span class="card-sub">Street Style</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-watches" aria-label="Watches — Timeless Pieces">
+                <span class="card-label">Watches<span class="card-sub">Timeless Pieces</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-belts" aria-label="Belts — Leather Goods">
+                <span class="card-label">Belts<span class="card-sub">Leather Goods</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-ties" aria-label="Ties & Bowties — Silk Selection">
+                <span class="card-label">Ties & Bowties<span class="card-sub">Silk Selection</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-bags" aria-label="Bags — Leather & Canvas">
+                <span class="card-label">Bags<span class="card-sub">Leather & Canvas</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-sunglasses" aria-label="Sunglasses — UV Protected">
+                <span class="card-label">Sunglasses<span class="card-sub">UV Protected</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-caps" aria-label="Caps & Hats — Headwear">
+                <span class="card-label">Caps & Hats<span class="card-sub">Headwear</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-underwear" aria-label="Underwear — Comfort Fit">
+                <span class="card-label">Underwear<span class="card-sub">Comfort Fit</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-socks" aria-label="Socks — Patterns & Solids">
+                <span class="card-label">Socks<span class="card-sub">Patterns & Solids</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-fragrance" aria-label="Fragrances — Signature Scents">
+                <span class="card-label">Fragrances<span class="card-sub">Signature Scents</span></span>
+            </a>
+            <a href="#whatsapp-section" class="category-card card-accessories" aria-label="Accessories — Cufflinks & More">
+                <span class="card-label">Accessories<span class="card-sub">Cufflinks & More</span></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== SPOTLIGHT ==================== -->
+    <section class="section reveal" style="padding-top: 0;" aria-labelledby="spotlight-heading">
+        <div class="spotlight">
+            <div class="spotlight-img" role="img" aria-label="A stylish man in a tailored navy blazer and white shirt"></div>
+            <div class="spotlight-body">
+                <p class="section-tag">Featured Look</p>
+                <h3 id="spotlight-heading">The Modern Gentleman</h3>
+                <p>
+                    A tailored navy blazer, crisp white shirt, selvedge denim, and polished Oxford brogues. At <strong>Kuljo's Menswear</strong>, we help every man look and feel his absolute best.
+                </p>
+                <a href="#whatsapp-section" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="17" height="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                    Inquire on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOCIAL CONNECT ==================== -->
+    <section class="section reveal" style="padding-top: 0;" aria-labelledby="social-heading">
+        <div class="social-connect">
+            <p class="section-tag">Stay Connected</p>
+            <h2 class="section-title" id="social-heading">Follow Kuljo's Menswear</h2>
+            <p class="section-desc">Style inspiration, new arrivals, and behind-the-scenes — follow us on your favourite platform.</p>
+            <div class="social-icons-row">
+                <!-- Instagram -->
+                <a href="https://instagram.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="social-icon-link instagram" aria-label="Follow on Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <!-- Facebook -->
+                <a href="https://facebook.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="social-icon-link facebook" aria-label="Follow on Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@kuljosmenswear" target="_blank" rel="noopener noreferrer" class="social-icon-link tiktok" aria-label="Follow on TikTok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+                <!-- X (Twitter) -->
+                <a href="https://x.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="social-icon-link twitter" aria-label="Follow on X">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHATSAPP CTA ==================== -->
+    <section class="section reveal" style="padding-top: 0;" id="whatsapp-section" aria-labelledby="whatsapp-heading">
+        <div class="whatsapp-cta-block">
+            <div class="whatsapp-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            </div>
+            <h2 id="whatsapp-heading">Join the Kuljo's Community</h2>
+            <p>
+                Be the first to know about <strong>new arrivals, exclusive deals, and style advice</strong>. Join our WhatsApp group and stay ahead of the curve.
+            </p>
+            <a href="https://chat.whatsapp.com/your-group-invite-link" target="_blank" rel="noopener noreferrer" class="whatsapp-join-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                Join WhatsApp Group
+            </a>
+            <div class="whatsapp-perks">
+                <span class="perk"><span class="check-mark">✓</span> Exclusive Discounts</span>
+                <span class="perk"><span class="check-mark">✓</span> Style Inspiration</span>
+                <span class="perk"><span class="check-mark">✓</span> New Arrival Alerts</span>
+                <span class="perk"><span class="check-mark">✓</span> Personal Styling Tips</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-logo">Kuljo<span class="gold-dot">'</span>s Menswear</div>
+        <p class="footer-tagline">Your Complete Wardrobe Destination</p>
+        <!-- Footer Social Links -->
+        <div class="footer-social-row">
+            <a href="https://instagram.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://facebook.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@kuljosmenswear" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="https://x.com/kuljosmenswear" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+        </div>
+        <div class="footer-links-row">
+            <a href="#home">Home</a>
+            <a href="#categories">Shop</a>
+            <a href="#whatsapp-section">WhatsApp Group</a>
+            <a href="mailto:hello@kuljosmenswear.com">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <p class="footer-bottom">&copy; 2026 Kuljo's Menswear. All rights reserved. &mdash; Style Never Sleeps.</p>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // --- Navbar scroll effect ---
+            const navbar = document.getElementById('navbar');
+            let scrollTicking = false;
+
+            function updateNavbar() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                scrollTicking = false;
+            }
+
+            window.addEventListener('scroll', function() {
+                if (!scrollTicking) {
+                    requestAnimationFrame(updateNavbar);
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+
+            // Initial check
+            updateNavbar();
+
+            // --- Reveal on scroll ---
+            const revealElements = document.querySelectorAll('.reveal');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: null,
+                    rootMargin: '0px 0px -40px 0px',
+                    threshold: 0.1
+                });
+
+                revealElements.forEach(function(el) {
+                    revealObserver.observe(el);
+                });
+            } else {
+                // Fallback: show all immediately if IntersectionObserver not supported
+                revealElements.forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            // --- Smooth scroll for internal links ---
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId === '#' || targetId === '#home') {
+                        // Scroll to top
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        return;
+                    }
+                    var target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        var navHeight = navbar.getBoundingClientRect().height || 60;
+                        var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Category card click tracking (for analytics/debug) ---
+            document.querySelectorAll('.category-card').forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    var label = this.querySelector('.card-label');
+                    var categoryName = label ? label.textContent.trim().split('\n')[0] : 'Unknown';
+                    // You can replace this with actual analytics tracking
+                    console.log(
+                        '%c🛍️ Category clicked:%c ' + categoryName + '%c — scrolling to WhatsApp section',
+                        'color: #b8924e;',
+                        'font-weight: bold; color: #fff;',
+                        'color: #888;'
+                    );
+                });
+            });
+
+            // --- Log welcome message ---
+            console.log(
+                '%c👔 %cKuljo\'s Menswear%c — Premium Wardrobe Essentials',
+                'font-size: 1.1rem;',
+                'font-weight: 700; color: #b8924e;',
+                'color: #eaeaea;'
+            );
+            console.log(
+                '%c📲 Join our WhatsApp group for exclusive updates!%c\n%c🔗 Update the link in the code: search for "chat.whatsapp.com"',
+                'color: #25D366;',
+                '',
+                'color: #888; font-size: 0.8rem;'
+            );
+            console.log(
+                '%c🌐 Social links need updating: search for "kuljosmenswear" in the code to replace placeholder URLs.',
+                'color: #888; font-size: 0.8rem;'
+            );
+
+        })();
+    </script>
+</body>
+</html>
